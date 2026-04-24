@@ -1,10 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: app-dev  # Explicit namespace definition
+namespace: app-dev
 
 resources:
   - ../../base
+
+images:
+  - name: aphraz/node-app
+    newName: 622232423078.dkr.ecr.ap-southeast-1.amazonaws.com/node-app-dev
+    newTag: latest
 
 patchesStrategicMerge:
   - deploy-dev.yaml
